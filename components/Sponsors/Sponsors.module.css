@@ -28,7 +28,8 @@
 .category[data-category="2"],
 .category[data-category="3"],
 .category[data-category="4"],
-.category[data-category="5"]{
+.category[data-category="5"],
+.category[data-category="6"]{
     --card-padding: 0.5rem 0.25rem;
 }
 
@@ -169,7 +170,8 @@
     .category[data-category="2"],
     .category[data-category="3"],
     .category[data-category="4"],
-    .category[data-category="5"]{
+    .category[data-category="5"],
+    .category[data-category="6"]{
         --columns: 3;
     }
 }
