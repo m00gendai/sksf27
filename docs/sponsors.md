@@ -7,7 +7,7 @@ integration. Existing routes, navigation and the sponsor invitation page are unc
 
 ## Categories
 
-The five main sections always appear in this order:
+The six main sections always appear in this order:
 
 | Category | Heading | Presentation |
 | --- | --- | --- |
@@ -16,11 +16,11 @@ The five main sections always appear in this order:
 | 3 | Stichsponsoren | Sponsor names under Gewehr 300m, then Gewehr 50m |
 | 4 | Natural-, Dienstleistungs- und Bargabenspender | Sponsor names only |
 | 5 | Scheibensponsor | Sponsor names only; heading stays singular |
+| 6 | Festpartner | Sponsor names only |
 
-All 63 existing records are retained: 2 Hauptsponsoren, 50 Co-Sponsoren and
-11 Stichsponsoren. Existing category 2 records keep their numeric category; its
-heading is now `Co-Sponsoren`. Categories 4 and 5 have no assigned records and show
-their empty-state messages. No sponsors have been invented or moved into them.
+Sponsor assignments are maintained in `data/sponsors.ts`. Empty categories show
+their configured empty-state messages. Festpartner includes Rüeger e-concept GmbH
+with its official website, `https://www.event-concept.ch/`.
 
 ## Maintaining sponsors
 
@@ -30,7 +30,7 @@ Each entry follows `Sponsor` in `components/Sponsors/Interface_Sponsors.ts`:
 | --- | --- |
 | `id` | Unique stable identifier; keep it when editing a sponsor |
 | `name` | Official display name; also logo alternative text in category 1 |
-| `category` | One of the five numeric categories above |
+| `category` | One of the six numeric categories above |
 | `website` | Optional absolute HTTP(S) website URL for any sponsor |
 | `logo` | Category 1 only: approved local logo path without the `public` prefix |
 | `logoWidth`, `logoHeight` | Category 1 only: original pixel dimensions |
@@ -73,13 +73,13 @@ and sizing; optional website links use the same URL validation.
 
 ## Presentation
 
-Categories 2–5 share `SponsorCard` and the same list/grid markup. Category 3 uses
+Categories 2–6 share `SponsorCard` and the same list/grid markup. Category 3 uses
 that list inside its two named discipline groups. Only discipline subtitles reuse
 the previous `.stichTitle` heading style; individual cards no longer have a heading.
 
 Existing responsive behaviour is preserved: one column below 720px, two from 720px,
 and three from 1100px for text categories. Hauptsponsoren keep two desktop columns.
-Categories 4 and 5 reuse the existing text-category padding and desktop column
+Categories 4–6 reuse the existing text-category padding and desktop column
 rules. Fonts, weights, line heights, logo dimensions, card dimensions, link styling
 and existing spacing values are unchanged. A new group wrapper adds a 1.5rem gap
 between the two discipline lists; no global styles or page headers are changed.
