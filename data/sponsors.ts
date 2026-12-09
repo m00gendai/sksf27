@@ -6,6 +6,7 @@ export const sponsorCategories: readonly SponsorCategoryInfo[] = [
     { id: 3, title: "Stichsponsoren", emptyText: "Unsere Stichsponsoren werden hier in Kürze vorgestellt." },
     { id: 4, title: "Natural-, Dienstleistungs- und Bargabenspender", emptyText: "In dieser Kategorie sind noch keine Sponsoren aufgeführt." },
     { id: 5, title: "Scheibensponsor", emptyText: "In dieser Kategorie sind noch keine Sponsoren aufgeführt." },
+    { id: 6, title: "Festpartner", emptyText: "Unsere Festpartner werden hier in Kürze vorgestellt." },
 ]
 
 export const stichDisciplines: readonly { id: StichDiscipline; title: string }[] = [
@@ -15,7 +16,7 @@ export const stichDisciplines: readonly { id: StichDiscipline; title: string }[]
 
 // Add confirmed sponsors here. Array order determines display order within each category.
 // Logo dimensions are the original file's pixel dimensions, not the displayed size.
-// Categories 2-5 display names; a valid website determines whether a name is a link.
+// Categories 2-6 display names; a valid website determines whether a name is a link.
 // Category 3 requires an explicit discipline. stichName is retained but not displayed.
 export const sponsors: readonly Sponsor[] = [
     {
@@ -440,6 +441,12 @@ export const sponsors: readonly Sponsor[] = [
         name: "Meyer AG Kanalunterhalt",
         category: 4,
         website: "https://meyer-ag.ch/",
+    },
+    {
+        id: "rueeger_e_concept_gmbh",
+        name: "Rüeger e-concept GmbH",
+        category: 6,
+        website: "https://www.event-concept.ch/",
     },
 ]
 
