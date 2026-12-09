@@ -1,4 +1,4 @@
-export type SponsorCategory = 1 | 2 | 3 | 4 | 5
+export type SponsorCategory = 1 | 2 | 3 | 4 | 5 | 6
 
 export type StichDiscipline = "300m" | "50m"
 
@@ -19,7 +19,7 @@ export type TextSponsor = SponsorBase & {
     // Retained as source information; individual Stich names are not rendered.
     stichName?: string
 } & (
-    | { category: 2 | 4 | 5 }
+    | { category: 2 | 4 | 5 | 6 }
     | { category: 3; discipline: StichDiscipline }
 )
 
