@@ -37,13 +37,9 @@ export const navbar:NavbarItem[] = [
                 isQuickLink: true,
                 icon: <GiSpellBook style={{fontSize: "10rem"}}/>
             },
-            { 
-                name: "Rangeurübersicht",
-                url: "/schiessen/rangeure"
-            },
             {
-                name: "Resultate",
-                url: "/schiessen/resultate",
+                name: "Rangeure & Resultate",
+                url: "/schiessen/rangeure-resultate",
                 isQuickLink: true,
                 icon: <GiLaurelCrown style={{fontSize: "10rem"}}/>
             },
