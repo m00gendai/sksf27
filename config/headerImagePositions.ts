@@ -41,8 +41,7 @@ export const headerImagePositions: Record<string, HeaderImagePosition | undefine
         desktop: "50% 40%",
         mobile: "50% 50%",
     },
-    "/schiessen/rangeure": {},
-    "/schiessen/resultate": {
+    "/schiessen/rangeure-resultate": {
         desktop: "50% 30%",
         mobile: "50% 50%",
     },

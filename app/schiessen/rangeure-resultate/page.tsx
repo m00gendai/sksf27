@@ -2,12 +2,15 @@ import PageContent from "@/components/PageContent/PageContent";
 import PageHeading from "@/components/PageHeading/PageHeading";
 import { SiteContent } from "@/globals/globals_interface";
 import { siteMetaData } from "@/globals/utils";
+import { notFound } from "next/navigation";
 
+// Die zusammengeführten Inhalte liegen im CMS weiterhin unter diesem pageName.
 const siteName = "Resultate"
 
 async function getSiteContent(siteName:string){
+    const filter = encodeURIComponent(JSON.stringify({ pageName: siteName }))
     const getSiteContent:Response = await fetch(
-        `https://cms.sksf27.ch/api/content/items/pages?filter=%7BpageName%3A+%22${siteName}%22%7D`,
+        `https://cms.sksf27.ch/api/content/items/pages?filter=${filter}`,
         {
             headers: {
                 'api-key': `${process.env.CMS}`,
@@ -18,7 +21,12 @@ async function getSiteContent(siteName:string){
         }
     )
 
+    if (!getSiteContent.ok) {
+        throw new Error(`CMS-Seite "${siteName}" konnte nicht geladen werden (${getSiteContent.status}).`)
+    }
+
     const siteContent:SiteContent[] = await getSiteContent.json()
+    if (!siteContent.length) notFound()
     return siteContent
 }
 
